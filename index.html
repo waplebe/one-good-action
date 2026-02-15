@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Good Action</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 1rem;
+      padding: 2rem 2.5rem;
+      max-width: 420px;
+      width: 100%;
+    }
+    .action {
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+      min-height: 4rem;
+    }
+    .btn {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .date {
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    footer {
+      margin-top: 2rem;
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+    footer a { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <h1>One Good Action</h1>
+  <p class="tagline">One small step today. No account, no tracking.</p>
+  <div class="card">
+    <p class="action" id="action">Loading…</p>
+    <button class="btn" id="next">Another idea</button>
+    <p class="date" id="date"></p>
+  </div>
+  <footer>
+    <a href="https://github.com/waplebe/one-good-action">Add your own actions</a> · Make the world a bit better
+  </footer>
+  <script src="actions.js"></script>
+  <script>
+    const actionEl = document.getElementById('action');
+    const dateEl = document.getElementById('date');
+    const nextBtn = document.getElementById('next');
+
+    function seedForDate(d) {
+      const s = d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h << 5) - h + s.charCodeAt(i) | 0;
+      return Math.abs(h);
+    }
+
+    function pickForDate(date) {
+      const seed = seedForDate(date);
+      const idx = seed % ACTIONS.length;
+      return ACTIONS[idx];
+    }
+
+    function show() {
+      const today = new Date();
+      const action = pickForDate(today);
+      actionEl.textContent = action;
+      dateEl.textContent = today.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    nextBtn.addEventListener('click', function() {
+      const random = ACTIONS[Math.floor(Math.random() * ACTIONS.length)];
+      actionEl.textContent = random;
+      dateEl.textContent = 'Random pick';
+    });
+
+    show();
+  </script>
+</body>
+</html>
